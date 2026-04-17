@@ -2,6 +2,18 @@ from sqlalchemy.orm import Session
 from sqlalchemy import func
 import models
 import schemas
+import security
+
+def get_user(db: Session, username: str):
+    return db.query(models.User).filter(models.User.username == username).first()
+
+def create_user(db: Session, user_create: schemas.UserCreate):
+    hashed_pw = security.get_password_hash(user_create.password)
+    db_user = models.User(username=user_create.username, hashed_password=hashed_pw, role=user_create.role)
+    db.add(db_user)
+    db.commit()
+    db.refresh(db_user)
+    return db_user
 
 # --- Задание 1: Логика CRUD (INSERT, SELECT, UPDATE, DELETE) ---
 

@@ -10,3 +10,10 @@ class StudentRecord(Base):
     faculty = Column(String, index=True)        # Факультет
     course = Column(String, index=True)         # Курс (Предмет)
     grade = Column(Integer)                     # Оценка
+
+class User(Base):
+    __tablename__ = "users"
+    id = Column(Integer, primary_key=True, index=True)
+    username = Column(String, unique=True, index=True)
+    hashed_password = Column(String)
+    role = Column(String, default="reader") 

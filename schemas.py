@@ -18,3 +18,12 @@ class StudentResponse(StudentBase):
 
     class Config:
         orm_mode = True # Для совместимости с SQLAlchemy
+    
+class UserCreate(BaseModel):
+    username: str
+    password: str
+    role: str = "reader"
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
