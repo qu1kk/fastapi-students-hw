@@ -4,3 +4,5 @@ sqlalchemy
 bcrypt<4.0.0
 passlib
 PyJWT
+redis
+fastapi-cache2[redis]
