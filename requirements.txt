@@ -6,3 +6,5 @@ passlib
 PyJWT
 redis
 fastapi-cache2[redis]
+pytest
+httpx

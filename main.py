@@ -45,6 +45,10 @@ auth_router = APIRouter(prefix="/auth", tags=["auth"])
 
 @auth_router.post("/register")
 def register(user: schemas.UserCreate, db: Session = Depends(get_db)):
+    db_user = crud.get_user(db, user.username)
+    if db_user:
+        raise HTTPException(status_code=400, detail="Username already registered")
+        
     return crud.create_user(db, user)
 
 @auth_router.post("/login", response_model=schemas.Token)
